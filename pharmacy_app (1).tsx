@@ -3361,6 +3361,41 @@ export default function App() {
     return () => clearTimeout(timer);
   }, [medicines, customers, invoices, deliverySettings, shopInfo, isReady, authUser, autoBackupEnabled, performCloudBackup]);
 
+  // ১) ইন্টারনেট বন্ধ থেকে চালু হলে (Online হলে) অটোমেটিক ক্লাউডে ব্যাকআপ পাঠাবে
+  useEffect(() => {
+    const handleOnline = () => {
+      if (authUser && autoBackupEnabled) {
+        performCloudBackup(authUser.uid, true);
+      }
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [authUser, autoBackupEnabled, performCloudBackup]);
+
+  // ২) নতুন ডিভাইস বা অন্য ব্রাউজারে লগইন করলেই অটোমেটিক ক্লাউড থেকে সব ডাটা নিয়ে আসবে
+  useEffect(() => {
+    if (!authUser || !isReady) return;
+    let cancelled = false;
+    compatFetchDataFromCloud(authUser.uid)
+      .then((cloudData) => {
+        if (cancelled || !cloudData) return;
+        const localTime = lastCloudSync ? new Date(lastCloudSync).getTime() : 0;
+        const cloudTime = cloudData.syncedAt ? new Date(cloudData.syncedAt).getTime() : 0;
+        if (cloudTime > localTime) {
+          skipNextAutoSyncRef.current = true;
+          handleImportBackup(cloudData);
+          if (cloudData.syncedAt) {
+            setLastCloudSync(cloudData.syncedAt);
+            storageService.write(STORAGE_KEYS.lastCloudSync, cloudData.syncedAt);
+          }
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [authUser, isReady]);
+
   const handleGoogleLogin = async () => {
     try {
       const fb = await loadFirebaseCompat();
