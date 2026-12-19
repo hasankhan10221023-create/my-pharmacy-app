@@ -60,7 +60,7 @@ const EN_DIGIT_MAP = {
 
 const toBn = (val) => {
   if (val === null || val === undefined) return '';
-  return String(val).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
+  return String(val);
 };
 
 const toEn = (val) => {
@@ -263,28 +263,28 @@ const DEFAULT_SHOP_INFO = {
 };
 
 const SAMPLE_MEDICINES = [
-  { id: "med_agro_1_j3_2", code: "J3/2", name: "নীল কাগজ", image: '', variants: [{"id": "v_j3_2_1", "label": "১ পিস", "price": 50}], createdAt: new Date().toISOString() },
-  { id: "med_agro_2_j12_1", code: "J12/1", name: "ট্রাইকস্ট", image: '', variants: [{"id": "v_j12_1_1", "label": "৫০০ গ্রাম", "price": 490}, {"id": "v_j12_1_2", "label": "১০০ গ্রাম", "price": 115}], createdAt: new Date().toISOString() },
-  { id: "med_agro_3_j5", code: "J-5", name: "লাইকোম্যাক্স", image: '', variants: [{"id": "v_j5_1", "label": "১০০ গ্রাম", "price": 180}, {"id": "v_j5_2", "label": "২৫০ গ্রাম", "price": 330}], createdAt: new Date().toISOString() },
-  { id: "med_agro_4_m48", code: "M-48", name: "উইনসাল", image: '', variants: [{"id": "v_m48_1", "label": "১ কেজি", "price": 370}], createdAt: new Date().toISOString() },
-  { id: "med_agro_5_s17_1", code: "S17/1", name: "ক্যালজিওলাইট", image: '', variants: [{"id": "v_s17_1_1", "label": "২ কেজি", "price": 215}], createdAt: new Date().toISOString() },
-  { id: "med_agro_6_d55", code: "D-55", name: "উইনজিনন", image: '', variants: [{"id": "v_d55_1", "label": "১ কেজি", "price": 390}], createdAt: new Date().toISOString() },
-  { id: "med_agro_7_pg3", code: "Pg-3", name: "রোটন", image: '', variants: [{"id": "v_pg3_1", "label": "১ কেজি", "price": 165}], createdAt: new Date().toISOString() },
-  { id: "med_agro_8_b109", code: "B-109", name: "অলিগোমাইসিন", image: '', variants: [{"id": "v_b109_1", "label": "৩০ গ্রাম", "price": 260}], createdAt: new Date().toISOString() },
-  { id: "med_agro_9_j11_1", code: "J11/1", name: "বায়ো এলিন", image: '', variants: [{"id": "v_j11_1_1", "label": "৫০ মি.লি.", "price": 210}], createdAt: new Date().toISOString() },
-  { id: "med_agro_10_b113", code: "B-113", name: "বায়ো স্টার্টার", image: '', variants: [{"id": "v_b113_1", "label": "১০০ গ্রাম", "price": 185}], createdAt: new Date().toISOString() },
-  { id: "med_agro_11_j12_4", code: "J12/4", name: "বায়ো শিল্ড", image: '', variants: [{"id": "v_j12_4_1", "label": "৫০ মি.লি.", "price": 210}, {"id": "v_j12_4_2", "label": "১০০ মি.লি.", "price": 400}], createdAt: new Date().toISOString() },
-  { id: "med_agro_12_m44", code: "M-44", name: "মাইটক্লিন", image: '', variants: [{"id": "v_m44_1", "label": "৫০ মি.লি.", "price": 290}], createdAt: new Date().toISOString() },
-  { id: "med_agro_13_p171", code: "P-171", name: "বাইপাস", image: '', variants: [{"id": "v_p171_1", "label": "৪৫ মি.লি.", "price": 450}], createdAt: new Date().toISOString() },
-  { id: "med_agro_14_b105", code: "B-105", name: "টেনস কোর", image: '', variants: [{"id": "v_b105_1", "label": "৪০ গ্রাম", "price": 460}], createdAt: new Date().toISOString() },
+  { id: "med_agro_1_j3_2", code: "J3/2", name: "নীল কাগজ", image: '', variants: [{"id": "v_j3_2_1", "label": "1 piece", "price": 50}], createdAt: new Date().toISOString() },
+  { id: "med_agro_2_j12_1", code: "J12/1", name: "ট্রাইকস্ট", image: '', variants: [{"id": "v_j12_1_1", "label": "500g", "price": 490}, {"id": "v_j12_1_2", "label": "100g", "price": 115}], createdAt: new Date().toISOString() },
+  { id: "med_agro_3_j5", code: "J-5", name: "লাইকোম্যাক্স", image: '', variants: [{"id": "v_j5_1", "label": "100g", "price": 180}, {"id": "v_j5_2", "label": "250g", "price": 330}], createdAt: new Date().toISOString() },
+  { id: "med_agro_4_m48", code: "M-48", name: "উইনসাল", image: '', variants: [{"id": "v_m48_1", "label": "1kg", "price": 370}], createdAt: new Date().toISOString() },
+  { id: "med_agro_5_s17_1", code: "S17/1", name: "ক্যালজিওলাইট", image: '', variants: [{"id": "v_s17_1_1", "label": "2kg", "price": 215}], createdAt: new Date().toISOString() },
+  { id: "med_agro_6_d55", code: "D-55", name: "উইনজিনন", image: '', variants: [{"id": "v_d55_1", "label": "1kg", "price": 390}], createdAt: new Date().toISOString() },
+  { id: "med_agro_7_pg3", code: "Pg-3", name: "রোটন", image: '', variants: [{"id": "v_pg3_1", "label": "1kg", "price": 165}], createdAt: new Date().toISOString() },
+  { id: "med_agro_8_b109", code: "B-109", name: "অলিগোমাইসিন", image: '', variants: [{"id": "v_b109_1", "label": "30g", "price": 260}], createdAt: new Date().toISOString() },
+  { id: "med_agro_9_j11_1", code: "J11/1", name: "বায়ো এলিন", image: '', variants: [{"id": "v_j11_1_1", "label": "50ml", "price": 210}], createdAt: new Date().toISOString() },
+  { id: "med_agro_10_b113", code: "B-113", name: "বায়ো স্টার্টার", image: '', variants: [{"id": "v_b113_1", "label": "100g", "price": 185}], createdAt: new Date().toISOString() },
+  { id: "med_agro_11_j12_4", code: "J12/4", name: "বায়ো শিল্ড", image: '', variants: [{"id": "v_j12_4_1", "label": "50ml", "price": 210}, {"id": "v_j12_4_2", "label": "100ml", "price": 400}], createdAt: new Date().toISOString() },
+  { id: "med_agro_12_m44", code: "M-44", name: "মাইটক্লিন", image: '', variants: [{"id": "v_m44_1", "label": "50ml", "price": 290}], createdAt: new Date().toISOString() },
+  { id: "med_agro_13_p171", code: "P-171", name: "বাইপাস", image: '', variants: [{"id": "v_p171_1", "label": "45ml", "price": 450}], createdAt: new Date().toISOString() },
+  { id: "med_agro_14_b105", code: "B-105", name: "টেনস কোর", image: '', variants: [{"id": "v_b105_1", "label": "40g", "price": 460}], createdAt: new Date().toISOString() },
   { id: "med_agro_15_f4", code: "F4", name: "স্টপার", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_16_pg16_6", code: "PG16/6", name: "রেলিগোল্ড", image: '', variants: [], createdAt: new Date().toISOString() },
-  { id: "med_agro_17_s7", code: "S7", name: "ম্যাগপ্রো", image: '', variants: [{"id": "v_s7_1", "label": "১ কেজি", "price": 130}], createdAt: new Date().toISOString() },
+  { id: "med_agro_17_s7", code: "S7", name: "ম্যাগপ্রো", image: '', variants: [{"id": "v_s7_1", "label": "1kg", "price": 130}], createdAt: new Date().toISOString() },
   { id: "med_agro_18_pg14", code: "PG14", name: "গ্রীন গোল্ড", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_19_pg18", code: "PG18", name: "ফ্লোরা", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_20_pg15", code: "PG15", name: "সলুবর বোরন", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_21_j10_1", code: "J10/1", name: "ডায়নামিক", image: '', variants: [], createdAt: new Date().toISOString() },
-  { id: "med_agro_22_j13_1", code: "J13/1", name: "বায়ো এনভির", image: '', variants: [{"id": "v_j13_1", "label": "৫০ মি.লি.", "price": 220}], createdAt: new Date().toISOString() },
+  { id: "med_agro_22_j13_1", code: "J13/1", name: "বায়ো এনভির", image: '', variants: [{"id": "v_j13_1", "label": "50ml", "price": 220}], createdAt: new Date().toISOString() },
   { id: "med_agro_23_j6_6_2", code: "J6/6/2", name: "বায়োট্রিন", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_24_s9", code: "S9", name: "টপ পটাশ", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_25_s13", code: "S13", name: "সুপার জিংক", image: '', variants: [], createdAt: new Date().toISOString() },
@@ -327,12 +327,12 @@ const SAMPLE_MEDICINES = [
   { id: "med_agro_62_b32", code: "B32", name: "নেকসুমিন", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_63_pg16_4", code: "PG16/4", name: "এনেছি গোল্ড", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_64_s6_2", code: "S6/2", name: "চেলাক্যাল", image: '', variants: [], createdAt: new Date().toISOString() },
-  { id: "med_agro_65_s9", code: "S9", name: "সলু", image: '', variants: [{"id": "v_s9_1", "label": "১০০ গ্রাম", "price": 55}, {"id": "v_s9_2", "label": "১৫০ গ্রাম", "price": 60}], createdAt: new Date().toISOString() },
+  { id: "med_agro_65_s9", code: "S9", name: "সলু", image: '', variants: [{"id": "v_s9_1", "label": "100g", "price": 55}, {"id": "v_s9_2", "label": "150g", "price": 60}], createdAt: new Date().toISOString() },
   { id: "med_agro_66_p34", code: "P34", name: "স্টার্টার", image: '', variants: [], createdAt: new Date().toISOString() },
   { id: "med_agro_67_b85", code: "B85", name: "ডাইব্যকটেরিয়া", image: '', variants: [], createdAt: new Date().toISOString() },
-  { id: "med_prev_s_20", code: "S-20", name: "চিলাক্যাল (Chelacal)", image: '', variants: [{"id": "v_s20_1", "label": "১০০ গ্রাম", "price": 500}], createdAt: new Date().toISOString() },
-  { id: "med_prev_p_41", code: "P-41", name: "শাটডাউন (Shutdown)", image: '', variants: [{"id": "v_p41_1", "label": "৫০ মি.লি.", "price": 170}], createdAt: new Date().toISOString() },
-  { id: "med_prev_s17_6", code: "S17/6", name: "আমেরিকান এনপিকেএস (American NPKS)", image: '', variants: [{"id": "v_s17_6_1", "label": "২৫০ গ্রাম", "price": 260}], createdAt: new Date().toISOString() },
+  { id: "med_prev_s_20", code: "S-20", name: "চিলাক্যাল (Chelacal)", image: '', variants: [{"id": "v_s20_1", "label": "100g", "price": 500}], createdAt: new Date().toISOString() },
+  { id: "med_prev_p_41", code: "P-41", name: "শাটডাউন (Shutdown)", image: '', variants: [{"id": "v_p41_1", "label": "50ml", "price": 170}], createdAt: new Date().toISOString() },
+  { id: "med_prev_s17_6", code: "S17/6", name: "আমেরিকান এনপিকেএস (American NPKS)", image: '', variants: [{"id": "v_s17_6_1", "label": "250g", "price": 260}], createdAt: new Date().toISOString() },
 ];
 
 const SAMPLE_CUSTOMERS = [
@@ -3422,7 +3422,7 @@ export default function App() {
       const link = document.createElement('link');
       link.id = 'bn-google-fonts';
       link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap';
+      link.href = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap';
       document.head.appendChild(link);
     }
 
@@ -3915,7 +3915,7 @@ export default function App() {
   return (
     <div
       className="min-h-screen bg-[#E5E7EB] sm:py-4 flex justify-center"
-      style={{ fontFamily: "'Hind Siliguri', 'Noto Sans Bengali', system-ui, sans-serif" }}
+      style={{ fontFamily: "'Inter', 'Noto Sans Bengali', 'Hind Siliguri', system-ui, sans-serif", fontVariantNumeric: 'tabular-nums' }}
     >
       <style>{`
         @media print {
