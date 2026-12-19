@@ -30,8 +30,11 @@ jobs:
       - name: Build web app
         run: npm run build
 
-      - name: Ensure Capacitor CLI & Add Android platform
+      - name: Create capacitor.config.json & Add Android platform
         run: |
+          if [ ! -f "capacitor.config.json" ]; then
+            echo '{"appId":"com.geopharmacy.app","appName":"Geo Pharmacy","webDir":"dist"}' > capacitor.config.json
+          fi
           npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
           if [ ! -d "android" ]; then
             ./node_modules/.bin/cap add android
